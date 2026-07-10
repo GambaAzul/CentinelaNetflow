@@ -27,8 +27,8 @@ Evidencias para la rúbrica
 - Arquitectura Big Data: "compose.yml", "BaseDatos", "Documentacion/Arquitectura.svg".
 - PostgreSQL y ELT: "BaseDatos/Inicio".
 - Spark y streaming: "Analitica/Spark".
-- Machine Learning y MLOps: "ServicioApi/Analisis.py`, `Analitica/Spark/PipelineEntrenamiento.py`, panel MLOps.
-- Power BI, DAX y Power Query: "PowerBI` y `Datos/PowerBI`.
+- Machine Learning y MLOps: "ServicioApi/Analisis.py", "Analitica/Spark/PipelineEntrenamiento.py", panel MLOps.
+- Power BI, DAX y Power Query: "PowerBI" y "Datos/PowerBI".
 - Calidad, seguridad y normas: "Documentacion/SeguridadWeb.md", "Documentacion/SeguridadPublicacionAplus.md", panel de normas.
 - Datos tangibles exportables: botón "Exportar paquete CSV" y carpeta "Datos/PowerBI".
 
