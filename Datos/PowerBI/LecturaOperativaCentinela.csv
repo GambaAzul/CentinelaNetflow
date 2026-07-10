@@ -1,0 +1,2 @@
+﻿fecha;totalflujos;porcentajeataque;serviciocritico;categoriadominante;lectura
+2026-07-10T18:23:25.795310;19001;32.51;HTTP;Normal;Se procesaron 19001 flujos. La base original conserva 4001 registros y el resto corresponde a ingesta complementaria controlada. El porcentaje de eventos de riesgo alto es 32.51%. Los CSV alimentan Power BI, Spark y la lectura ejecutiva de la plataforma.

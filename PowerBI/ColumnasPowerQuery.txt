@@ -1,0 +1,10 @@
+let
+    Fuente = Csv.Document(File.Contents(RutaArchivo), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Encabezados = Table.PromoteHeaders(Fuente, [PromoteAllScalars=true]),
+    NivelRiesgo = Table.AddColumn(Encabezados, "NivelRiesgoCalculado", each if Number.From([riesgo]) >= 70 then "Alto" else if Number.From([riesgo]) >= 40 then "Medio" else "Bajo"),
+    TipoServicio = Table.AddColumn(NivelRiesgo, "TipoServicio", each if List.Contains({"HTTP","HTTPS","HTTPAlterno","HTTPSAlterno"}, [servicio]) then "Web" else if List.Contains({"SQLServer","MySQL","PostgreSQL"}, [servicio]) then "Base de datos" else if List.Contains({"SSH","RDP"}, [servicio]) then "Acceso remoto" else "Infraestructura"),
+    EsEventoCritico = Table.AddColumn(TipoServicio, "EsEventoCritico", each if Number.From([riesgo]) >= 70 then 1 else 0),
+    RatioBytes = Table.AddColumn(EsEventoCritico, "RatioEntradaSalida", each Number.From([bytesentrada]) / Number.Max({Number.From([bytessalida]),1})),
+    SegmentoOrigen = Table.AddColumn(RatioBytes, "SegmentoOrigen", each Text.BeforeDelimiter([iporigen], ".", 2))
+in
+    SegmentoOrigen

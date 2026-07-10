@@ -1,0 +1,5 @@
+﻿metrica;valor;estado;norma
+Base original conservada;4001 flujos originales;Aceptable;ISO IEC 27001
+Completitud de campos críticos;100%;Aceptable;ISO IEC 25012
+Consistencia de puertos;100%;Aceptable;ISO IEC 25024
+Trazabilidad de ingesta;19001 eventos auditados;Aceptable;ISO IEC 27001

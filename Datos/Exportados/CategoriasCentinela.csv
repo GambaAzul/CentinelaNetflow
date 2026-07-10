@@ -1,0 +1,8 @@
+﻿categoria;total;riesgopromedio
+Normal;5261;43.35
+Benign;5115;43.75
+Generic;5132;43.23
+Exploits;844;82.28
+DoS;902;82.09
+Reconnaissance;853;82.43
+Shellcode;894;82.6

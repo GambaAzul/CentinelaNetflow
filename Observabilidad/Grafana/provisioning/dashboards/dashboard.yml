@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: Centinela
+    orgId: 1
+    folder: Centinela Netflow
+    type: file
+    disableDeletion: false
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

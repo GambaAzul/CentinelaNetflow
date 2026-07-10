@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: centinelaapi
+    metrics_path: /metricas
+    static_configs:
+      - targets: ["centinelanetflowapi:8000"]

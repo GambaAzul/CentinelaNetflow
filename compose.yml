@@ -1,0 +1,76 @@
+services:
+  centinelanetflowbasedatos:
+    image: postgres:16
+    container_name: centinelanetflowbasedatos
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: centinela
+      POSTGRES_USER: centinela
+      POSTGRES_PASSWORD: centinela
+    ports:
+      - "5432:5432"
+    volumes:
+      - centineladatos:/var/lib/postgresql/data
+      - ./BaseDatos/Inicio:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U centinela -d centinela"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  centinelanetflowapi:
+    build:
+      context: ./ServicioApi
+    container_name: centinelanetflowapi
+    restart: unless-stopped
+    environment:
+      BASEDATOS_HOST: centinelanetflowbasedatos
+      BASEDATOS_NOMBRE: centinela
+      BASEDATOS_USUARIO: centinela
+      BASEDATOS_CLAVE: centinela
+      BASEDATOS_PUERTO: 5432
+    ports:
+      - "8000:8000"
+    depends_on:
+      centinelanetflowbasedatos:
+        condition: service_healthy
+    volumes:
+      - ./Datos:/app/Datos
+      - ./Resultados:/app/Resultados
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 20
+
+  centinelanetflowprometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: centinelanetflowprometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./Observabilidad/Prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      centinelanetflowapi:
+        condition: service_healthy
+
+  centinelanetflowgrafana:
+    image: grafana/grafana:11.1.4
+    container_name: centinelanetflowgrafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./Observabilidad/Grafana/provisioning:/etc/grafana/provisioning:ro
+    depends_on:
+      - centinelanetflowprometheus
+
+volumes:
+  centineladatos:

@@ -1,0 +1,33 @@
+{
+  "name": "Centinela Discord",
+  "dataColors": [
+    "#5865f2",
+    "#57f287",
+    "#fee75c",
+    "#eb459e",
+    "#f23f42",
+    "#a855f7",
+    "#dbdee1"
+  ],
+  "background": "#0b0d10",
+  "foreground": "#f2f3f5",
+  "tableAccent": "#5865f2",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "fontFamily": [
+          {
+            "value": "Segoe UI"
+          }
+        ],
+        "color": [
+          {
+            "solid": {
+              "color": "#f2f3f5"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

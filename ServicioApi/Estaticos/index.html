@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Centinela Netflow, tablero Big Data y analítica de flujos.">
+  <title>Centinela Netflow</title>
+  <link rel="stylesheet" href="/estaticos/Estilos.css">
+</head>
+<body>
+  <aside class="lateral">
+    <div class="marca"><div class="logo"></div><div><span>Audit platform</span><strong>Centinela Netflow</strong></div></div>
+    <nav class="navegacion">
+      <a href="#resumen">Resumen</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#analitica">Analítica</a>
+      <a href="#mlops">MLOps</a>
+      <a href="#alertas">Alertas</a>
+      <a href="#accionesSection">Acciones</a>
+    </nav>
+    <section class="estadoMini"><span>Pulso del sistema</span><strong id="pulsoTitulo">Telemetría activa</strong><p id="pulsoDetalle">Esperando datos</p></section>
+    <section class="estadoMini"><span>Ingesta sintética</span><strong id="modoTitulo">Pausada</strong><p id="modoDetalle">Sin cargas automáticas</p></section>
+    <a class="botonLateral" href="/docs" target="_blank" rel="noopener">API documentada</a>
+    <a class="botonLateral" href="/metricas" target="_blank" rel="noopener">Métricas Prometheus</a>
+    <a class="botonLateral" href="/api/exportar/metricas">Exportar métricas CSV</a>
+    <a class="botonLateral" href="/api/exportar/todo">Exportar paquete CSV</a>
+  </aside>
+  <main class="contenido">
+    <section class="hero" id="resumen">
+      <div><span>Seguridad de red, Big Data y analítica predictiva</span><h1>Observatorio operacional con comportamiento anómalo, MLOps, búsqueda SOC y orquestación defensiva</h1><p>Proyecto de portafolio con backend reproducible en Docker, ingesta sintética controlada, trazabilidad, métricas exportables y tablero analítico orientado a datos.</p></div>
+      <div class="accionesHero">
+        <button data-demo="mixto" class="primario">Demo mixta</button>
+        <button data-demo="bajo">Carga controlada baja</button>
+        <button data-demo="medio">Carga controlada media</button>
+        <button data-demo="alto" class="peligro">Carga controlada alta</button>
+        <button id="detenerDemo">Detener demo</button>
+      </div>
+    </section>
+    <section class="kpis" id="kpis"></section>
+    <section class="gridDos" id="pipeline">
+      <article class="panel"><div class="cabecera"><span>System health</span><button>Big Data visible</button></div><h2>Estado del pipeline</h2><div class="miniKpis" id="pipelineDatos"></div><div id="componentes"></div></article>
+      <article class="panel"><div class="cabecera"><span>Time series</span><button>Operación</button></div><h2>Serie horaria y categorías</h2><canvas id="serieCanvas" width="900" height="280"></canvas><canvas id="categoriaCanvas" width="900" height="260"></canvas></article>
+    </section>
+    <section class="panel lectura"><div class="cabecera"><span>Executive descriptor</span><button>Automático</button></div><h2>Lectura automática del estado analítico</h2><p id="lecturaTexto">Calculando lectura ejecutiva del comportamiento observado.</p></section>
+    <section class="gridTres" id="analitica">
+      <article class="panel"><div class="cabecera"><span>Threat graph</span></div><h2>Topología de amenazas</h2><canvas id="grafoCanvas" width="650" height="360"></canvas><div class="miniKpis" id="grafoResumen"></div><div id="rutasCriticas"></div></article>
+      <article class="panel"><div class="cabecera"><span>Behavior analytics</span></div><h2>Anomalías de comportamiento</h2><div id="anomalias"></div></article>
+      <article class="panel"><div class="cabecera"><span>ATT&CK mapping</span></div><h2>Traducción MITRE</h2><div id="mitre"></div></article>
+    </section>
+    <section class="gridDos" id="mlops">
+      <article class="panel"><div class="cabecera"><span>Model ops</span><button>Evaluación</button></div><h2>Rendimiento del modelo predictivo</h2><div class="miniKpis" id="mlopsDatos"></div><div class="canvasDoble"><canvas id="matrizCanvas" width="380" height="240"></canvas><canvas id="confianzaCanvas" width="380" height="240"></canvas></div><p class="nota">Métricas reconstruidas sobre el histórico usando umbral operativo de confianza mayor o igual a 0.60.</p></article>
+      <article class="panel"><div class="cabecera"><span>Window analytics</span><button>Histórico vs actual</button></div><h2>Comparación por ventanas de tiempo</h2><div id="ventanas"></div><h3>Servicios con mayor riesgo</h3><table><thead><tr><th>Puerto</th><th>Servicio</th><th>Ataques</th><th>Riesgo</th></tr></thead><tbody id="servicios"></tbody></table></article>
+    </section>
+    <section class="panel" id="alertas"><div class="cabecera"><span>SOC query</span><button>Consultable</button></div><h2>Búsqueda avanzada y alertas recientes</h2><div class="busqueda"><input id="consulta" value="src:10.* riesgo&gt;70"><button id="consultar">Consultar</button></div><table><thead><tr><th>ID</th><th>IP origen</th><th>IP destino</th><th>Puerto</th><th>Categoría</th><th>Riesgo</th><th>Nivel</th></tr></thead><tbody id="busquedaResultados"></tbody></table><table><thead><tr><th>Evento</th><th>Origen</th><th>Destino</th><th>Servicio</th><th>Categoría</th><th>Riesgo</th><th>Acción</th></tr></thead><tbody id="tablaAlertas"></tbody></table></section>
+    <section class="gridDos" id="accionesSection">
+      <article class="panel"><div class="cabecera"><span>Explainable scoring</span></div><h2>Simular predicción e inyección controlada</h2><form class="formulario" id="formularioPrediccion"><label>Puerto destino<input name="puertoDestino" value="443"></label><label>Protocolo<input name="protocolo" value="6"></label><label>Duración ms<input name="duracionMs" value="8200"></label><label>Bytes entrada<input name="bytesEntrada" value="92000"></label><label>Bytes salida<input name="bytesSalida" value="4500"></label><label>Paquetes entrada<input name="paquetesEntrada" value="180"></label><label>Paquetes salida<input name="paquetesSalida" value="24"></label><button type="submit" class="primario">Calcular riesgo</button><button type="button" id="inyectarFlujo">Inyectar al flujo</button></form><canvas id="explicacionCanvas" width="520" height="230"></canvas></article>
+      <article class="panel"><div class="cabecera"><span>Decision log</span><button>Controlado</button></div><h2>Bitácora de decisiones operativas</h2><p class="objetivo" id="objetivoActual">Selecciona una alerta para priorizarla.</p><div class="botonesAccion"><button data-accion="Aislar IP origen" class="peligro">Aislar IP origen</button><button data-accion="Bloquear puerto" class="primario">Bloquear puerto</button><button data-accion="Crear caso SOC">Crear caso</button><button data-accion="Escalar incidente">Escalar incidente</button><button id="generarReporte">Generar reporte JSON</button></div><h3>Acciones recientes</h3><table><thead><tr><th>Fecha</th><th>Acción</th><th>Objetivo</th><th>Severidad</th><th>Estado</th></tr></thead><tbody id="accionesRecientes"></tbody></table></article>
+    </section>
+    <section class="gridDos"><article class="panel"><div class="cabecera"><span>Data quality</span></div><h2>Calidad y gobierno de datos</h2><table><thead><tr><th>Métrica</th><th>Valor</th><th>Estado</th><th>Norma</th></tr></thead><tbody id="calidad"></tbody></table></article><article class="panel"><div class="cabecera"><span>Compliance</span></div><h2>Normas y enfoque ético</h2><div id="normas"></div></article></section>
+  </main>
+  <script src="/estaticos/Aplicacion.js"></script>
+</body>
+</html>
